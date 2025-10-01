@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess Number</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+̥
+    body {
+      height: 100vh;
+      display: flex;
+    justify-content: center;
+    align-items: center;
+   background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .maincontainer {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      color: #fff;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .maincontainer h1 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 1.5rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    input::placeholder{
+        color:white
+    }
+
+    input:focus {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      color: #111;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+    
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    #result {
+      margin: 20px 0 10px;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    #score, #triesleft {
+      margin: 10px;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .overlay{
+        height: 100%;
+        width: 100%;
+        background: black;
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0.7;
+        z-index: 1;
+        display: none;
+    }
+    .message-popup{
+        width: 400px;
+        height: 400px;
+        background-color: greenyellow;
+        border-radius: 10px;
+        position: absolute;
+        left: 50;
+        z-index: 2;
+        padding: 10px;
+        box-shadow: 0 8px 15px white;
+        display: none;
+        animation: bounce 1s ease-in-out;
+    }
+    @keyframes bounce {
+        from{
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .message-popup h1{
+        text-align: center;
+        padding-top: 50px;
+    }
+ .message-popup button{
+    
+    margin-top: 50px;
+    margin-left: 140px;
+ }
+ .message-popup h3{
+    text-align: center;
+    margin-top: 20px;
+ }
+ @media screen and (max-width:620px){
+    .message-popup{
+        width: 350px;
+    }
+    .message-popup button{
+        margin-left: 130px;
+    }
+ }
+  </style>
+</head>
+<body>
+  <div class="maincontainer">
+    <h1>🎯 Guess the Number</h1>
+    <input type="number" id="inputbox" placeholder="Enter a number (1-10)">
+    <button onclick="checknumber()">Check</button>
+    <p id="result">You are Wrong/Right :</p>
+    <h2 id="score">Your Score: 0</h2>
+    <p id="triesleft">Tries left: 10</p>
+  </div>
+  <div class="overlay"></div>
+  <div class="message-popup">
+    
+        <h1>😅Game Over! No tries left. Refresh to play again.</h1>
+    <button onclick="resetbtn()">Reset</button>
+    <h3>
+😎🥰🥰Every Try Every Fail No matter Try Again 🥰🥰</h3>
+  </div>
+
+  <script>
+    const inputbox = document.getElementById('inputbox');
+    const result = document.getElementById('result');
+    const score = document.getElementById('score');
+    const triesleft = document.getElementById('triesleft');
+    const overlay=document.querySelector(".overlay")
+    const messagepopup=document.querySelector(".message-popup")
+
+    let tries = 10;
+    let totalscore = 0;
+
+    function checknumber() {
+      const enterednumber = inputbox.value;
+
+      if (enterednumber === "") {
+        alert('⚠️ Please enter a number!');
+        return;
+      }
+
+      const randomnumber = Math.floor(Math.random() * 10) + 1;
+
+      if (enterednumber == randomnumber) {
+        totalscore++;
+        result.textContent = "✅ You are right! 🎉";
+        result.style.color = "#43e97b";
+        score.innerText = "Your Score: " + totalscore;
+      } else {
+        result.textContent = "❌ Wrong! The number was: " + randomnumber;
+        result.style.color="red"
+      }
+
+      tries--;
+      triesleft.innerText = "Tries Left: " + tries;
+      inputbox.value = "";
+
+      if (tries <= 0) {
+        overlay.style.display="block"
+        messagepopup.style.display="block"
+        triesleft.textContent = "No tries left. Try again!"
+     }
+     
+    }
+    function resetbtn() {
+      totalscore = 0;
+      tries = 10;
+      score.innerText = "Your Score: 0";
+      triesleft.innerText = "Tries Left: 10";
+      result.textContent = "You are right/wrong :";
+      result.style.color = "#fff";
+      inputbox.disabled = false;
+      inputbox.value = "";
+      overlay.style.display="none"
+      messagepopup.style.display="none"
+    }
+
+    inputbox.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        checknumber();
+      }
+    });
+  </script>
+</body>
+</html>
